@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GatoFlix Front-end (`gatoflix-fed`)
 
-## Getting Started
+Front-end oficial da plataforma de streaming **GatoFlix**, construído com **Next.js (App Router)**, **React**, **TypeScript** e **Tailwind CSS**, com deploy contínuo na **Vercel**.
 
-First, run the development server:
+## Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org) (App Router, Turbopack, `cacheComponents`, `partialPrefetching`)
+- **UI:** [React 19](https://react.dev)
+- **Linguagem:** [TypeScript 5](https://www.typescriptlang.org) (`strict: true`)
+- **Estilização:** [Tailwind CSS v4](https://tailwindcss.com) via `@tailwindcss/turbopack`
+- **Qualidade de código:** ESLint (flat config) + Prettier + `prettier-plugin-tailwindcss` + `eslint-config-prettier`
+- **Hospedagem / Deploy:** [Vercel](https://vercel.com)
+
+## Pré-requisitos
+
+- Node.js 20+ (recomendado Node.js 24 LTS)
+- npm 10+
+
+## Como rodar localmente
 
 ```bash
+# Instalar dependências
+npm install
+
+# Iniciar servidor de desenvolvimento
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts disponíveis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando                | Descrição                                                               |
+| ---------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`          | Inicia o servidor de desenvolvimento com Turbopack                      |
+| `npm run build`        | Gera o build de produção                                                |
+| `npm run start`        | Inicia o servidor em modo produção                                      |
+| `npm run lint`         | Executa a verificação de lint com ESLint                                |
+| `npm run format`       | Formata o código com Prettier (incluindo ordenação de classes Tailwind) |
+| `npm run format:check` | Verifica se todos os arquivos estão formatados conforme o Prettier      |
 
-## Learn More
+## Estrutura principal
 
-To learn more about Next.js, take a look at the following resources:
+```text
+gatoflix-fed/
+├── app/                # Rotas, layouts, páginas e estilos globais (App Router)
+├── public/             # Arquivos estáticos
+├── eslint.config.mjs   # Configuração do ESLint (flat config + Prettier)
+├── next.config.ts      # Configuração do Next.js e Turbopack
+├── .prettierrc         # Configuração do Prettier + plugin Tailwind CSS
+└── tsconfig.json       # Configuração do TypeScript
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy na Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O projeto está vinculado à Vercel como `harolgyver/gatoflix-fed`:
 
-## Deploy on Vercel
+```bash
+# Deploy de preview
+vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Deploy em produção
+vercel --prod
+```
