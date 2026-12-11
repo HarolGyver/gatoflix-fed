@@ -22,7 +22,7 @@ function SearchGridSkeleton() {
       {Array.from({ length: 12 }).map((_, idx) => (
         <div
           key={idx}
-          className="aspect-video w-full animate-pulse rounded-[12px] bg-zinc-900/80"
+          className="aspect-[1.74033/1] w-full animate-pulse rounded-[12px] bg-zinc-900/80"
         />
       ))}
     </div>

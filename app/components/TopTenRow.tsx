@@ -1,10 +1,10 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import type { Movie, Movies } from "@/app/types/movie";
+import { CarouselTrack } from "./CarouselTrack";
 
 type RankSvgConfig = {
   viewBox: string;
@@ -206,19 +206,6 @@ export function TopTenRow({
   sectionTitle: string;
   movies: Movies;
 }) {
-  const rowRef = useRef<HTMLDivElement>(null);
-
-  const handleScroll = (direction: "left" | "right") => {
-    const container = rowRef.current;
-    if (!container) return;
-
-    const delta =
-      direction === "left"
-        ? -container.clientWidth * 0.78
-        : container.clientWidth * 0.78;
-    container.scrollBy({ left: delta, behavior: "smooth" });
-  };
-
   if (movies.length === 0) return null;
 
   return (
@@ -232,34 +219,11 @@ export function TopTenRow({
         </h2>
       </div>
 
-      <div className="relative">
-        <button
-          type="button"
-          onClick={() => handleScroll("left")}
-          aria-label="Ver títulos anteriores"
-          className="absolute top-1/2 left-2 z-30 hidden h-12 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover/row:opacity-100 hover:scale-105 hover:border-white/35 hover:bg-black/90 md:flex"
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-
-        <div
-          ref={rowRef}
-          className="scrollbar-hide flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 pt-3 pb-4 sm:scroll-px-10 sm:px-10 lg:scroll-px-[72px] lg:px-[72px]"
-        >
-          {movies.slice(0, 10).map((movie, index) => (
-            <RankedCard key={movie.id} movie={movie} rank={index + 1} />
-          ))}
-        </div>
-
-        <button
-          type="button"
-          onClick={() => handleScroll("right")}
-          aria-label="Ver mais títulos"
-          className="absolute top-1/2 right-2 z-30 hidden h-12 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-black/70 text-white opacity-0 shadow-xl backdrop-blur-md transition-all duration-200 group-hover/row:opacity-100 hover:scale-105 hover:border-white/35 hover:bg-black/90 md:flex"
-        >
-          <ChevronRight className="h-6 w-6" />
-        </button>
-      </div>
+      <CarouselTrack label={sectionTitle}>
+        {movies.slice(0, 10).map((movie, index) => (
+          <RankedCard key={movie.id} movie={movie} rank={index + 1} />
+        ))}
+      </CarouselTrack>
     </section>
   );
 }
