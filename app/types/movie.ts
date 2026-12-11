@@ -25,6 +25,7 @@ export type Movie = {
   audio?: string;
   topRank?: number;
   tagline?: string;
+  trailerUrl?: string;
   episodes?: Episode[];
 };
 
