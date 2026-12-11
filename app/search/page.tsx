@@ -18,11 +18,11 @@ const QUICK_GENRES = [
 
 function SearchGridSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {Array.from({ length: 12 }).map((_, idx) => (
         <div
           key={idx}
-          className="aspect-[2/3] w-full animate-pulse rounded-xl bg-zinc-900/80"
+          className="aspect-[3/2] w-full animate-pulse rounded-xl bg-zinc-900/80"
         />
       ))}
     </div>
@@ -101,7 +101,7 @@ async function SearchResultsContent({
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+        <div className="grid grid-cols-1 justify-items-center gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {movies.map((movie) => (
             <MovieCard key={movie.id} movie={movie} />
           ))}
