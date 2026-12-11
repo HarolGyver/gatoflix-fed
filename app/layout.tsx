@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Cinzel, Geist, Geist_Mono } from "next/font/google";
+import {
+  Barlow_Condensed,
+  Cinzel,
+  Geist,
+  Geist_Mono,
+  Inter,
+} from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,6 +24,18 @@ const cinzel = Cinzel({
   weight: ["600", "700", "800"],
 });
 
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-barlow-condensed",
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "GatoFlix TV — Streaming Cinematográfico",
   description:
@@ -28,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} ${barlowCondensed.variable} ${inter.variable} h-full`}
     >
       <body className="flex min-h-full flex-col overflow-x-hidden bg-[#0a0a0c] font-sans text-white antialiased selection:bg-red-600/80 selection:text-white">
         {children}

@@ -4,6 +4,9 @@
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
   --font-display: var(--font-cinzel), Georgia, Cambria, serif;
+  --font-banner-title:
+    var(--font-barlow-condensed), ui-sans-serif, system-ui, sans-serif;
+  --font-banner-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-brand: #e50914;
   --color-brand-accent: #ff4d2e;

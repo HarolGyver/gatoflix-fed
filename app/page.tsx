@@ -47,12 +47,14 @@ export default async function Home() {
       <main className="relative z-10 pb-8">
         <Banner movie={featuredMovie} />
 
-        <div className="relative z-20 -mt-8 space-y-6 sm:-mt-12">
-          <MovieRow
-            sectionTitle="Em Alta no GatoFlix"
-            movies={trendingMovies}
-            showRanks
-          />
+        <div className="relative z-20 mt-2 space-y-6 sm:mt-4">
+          <div id="em-alta" className="scroll-mt-24">
+            <MovieRow
+              sectionTitle="Em Alta no GatoFlix"
+              movies={trendingMovies}
+              showRanks
+            />
+          </div>
 
           {genreRows.map((row) => (
             <MovieRow
