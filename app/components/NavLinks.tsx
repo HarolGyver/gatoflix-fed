@@ -18,17 +18,17 @@ export function NavLinks() {
 
   return (
     <nav aria-label="Navegação principal">
-      <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
+      <ul className="hidden items-center gap-1.5 lg:flex">
         {NAV_ITEMS.map((item) => {
           const isHome = item.href === "/" && pathname === "/";
           return (
             <li key={item.label}>
               <Link
                 href={item.href}
-                className={`rounded-full px-2.5 py-1.5 text-sm font-medium whitespace-nowrap transition-all duration-200 xl:px-3.5 ${
+                className={`rounded-[24px] px-4 py-2.5 text-sm font-normal whitespace-nowrap transition-all duration-200 xl:text-base ${
                   isHome
-                    ? "bg-white/12 text-white shadow-sm ring-1 ring-white/15"
-                    : "text-zinc-300 hover:bg-white/8 hover:text-white"
+                    ? "bg-white/20 text-white"
+                    : "text-white/70 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 {item.label}

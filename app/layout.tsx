@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} ${barlowCondensed.variable} ${inter.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col overflow-x-hidden bg-[#0a0a0c] font-sans text-white antialiased selection:bg-red-600/80 selection:text-white">
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-[#141414] font-sans text-white antialiased selection:bg-red-600/80 selection:text-white">
         {children}
       </body>
     </html>

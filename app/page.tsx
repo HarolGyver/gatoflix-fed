@@ -28,7 +28,7 @@ export default async function Home() {
   ]);
 
   return (
-    <div className="relative min-h-screen bg-[#0a0a0c]">
+    <div className="relative min-h-screen bg-[#141414]">
       {/* Subtle animated GatoFlix wave background behind catalog rows */}
       <div className="pointer-events-none fixed inset-0 z-0 opacity-20">
         <Image
@@ -39,7 +39,7 @@ export default async function Home() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0c] via-[#0a0a0c]/75 to-[#0a0a0c]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141414] via-[#141414]/75 to-[#141414]" />
       </div>
 
       <Header />

@@ -29,13 +29,13 @@ export function Banner({ movie }: { movie: Movie }) {
 
   return (
     <>
-      <div className="px-4 pt-20 pb-4 sm:px-8 sm:pt-24 sm:pb-6 lg:px-14">
+      <div className="px-6 pt-[84px] pb-4 sm:px-10 sm:pt-[92px] sm:pb-6 lg:px-[5vw] lg:pb-9">
         <section
           aria-label={`Destaque: ${movie.title}`}
-          className="relative flex min-h-[78vh] w-full items-end overflow-hidden rounded-[20px] border border-white/[0.08] pt-20 pb-14 shadow-[0_24px_64px_rgba(0,0,0,0.75),0_8px_24px_rgba(0,0,0,0.5)] sm:min-h-[82vh] sm:pb-20 lg:min-h-[84vh]"
+          className="relative flex min-h-[76vh] w-full items-end overflow-hidden rounded-[12px] border border-white/[0.08] pt-20 pb-12 shadow-[10px_20px_32px_0px_rgba(0,0,0,0.45)] sm:min-h-[82vh] sm:rounded-[20px] sm:pb-16 lg:min-h-[86vh] lg:rounded-[24px] lg:pb-20"
         >
           {/* Full-bleed animated Ken Burns artwork */}
-          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#0a0a0c]">
+          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141414]">
             <Image
               src={movie.bannerFileURL}
               alt={movie.title}
@@ -55,8 +55,8 @@ export function Banner({ movie }: { movie: Movie }) {
           </div>
 
           {/* Hero Foreground Content */}
-          <div className="relative z-10 mx-auto w-full max-w-[1480px] px-6 font-banner-body sm:px-10 lg:px-14">
-            <div className="max-w-2xl space-y-5">
+          <div className="relative z-10 w-full px-6 font-banner-body sm:px-10 lg:px-12">
+            <div className="max-w-3xl space-y-5">
               {/* Eyebrow Badges */}
               <div className="flex animate-fade-up flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-red-600/20 px-3 py-1 text-[11px] font-bold tracking-[0.22em] text-red-300 uppercase backdrop-blur-md">
@@ -123,7 +123,7 @@ export function Banner({ movie }: { movie: Movie }) {
               </div>
 
               {/* Synopsis */}
-              <p className="max-w-xl animate-fade-up text-sm leading-relaxed font-normal text-zinc-200/95 drop-shadow [animation-delay:200ms] sm:text-base lg:text-lg">
+              <p className="max-w-2xl animate-fade-up text-sm leading-6 font-normal text-white drop-shadow [animation-delay:200ms] sm:text-base sm:leading-7 lg:text-[20px] lg:leading-[30px]">
                 {movie.description}
               </p>
 
@@ -131,7 +131,7 @@ export function Banner({ movie }: { movie: Movie }) {
               <div className="flex animate-fade-up flex-wrap items-center gap-3 pt-1 [animation-delay:260ms]">
                 <Link
                   href={`/watch/${movie.id}`}
-                  className="inline-flex items-center gap-2.5 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
                 >
                   <Play className="h-5 w-5 fill-black" />
                   {isSeries ? "Próximo episódio" : "Assistir agora"}
@@ -140,7 +140,7 @@ export function Banner({ movie }: { movie: Movie }) {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(true)}
-                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-lg border border-white/20 bg-white/15 px-5 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-white/35 hover:bg-white/25 sm:px-6 sm:text-base"
+                  className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-white/15 bg-[rgba(128,128,128,0.4)] px-6 py-3 text-sm font-semibold text-white backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-[rgba(128,128,128,0.58)] sm:px-7 sm:text-base"
                 >
                   <Info className="h-5 w-5" />
                   Mais informações

@@ -36,9 +36,9 @@ export function MovieRow({
 
   return (
     <section className="group/row relative space-y-3 py-3">
-      <div className="flex items-baseline justify-between px-4 sm:px-8 lg:px-14">
+      <div className="flex items-baseline justify-between px-6 sm:px-10 lg:px-[72px]">
         <div className="flex items-center gap-3">
-          <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl lg:text-2xl">
+          <h2 className="text-lg font-medium tracking-tight text-white sm:text-xl lg:text-2xl">
             {sectionTitle}
           </h2>
           {genreSlug && (
@@ -67,7 +67,7 @@ export function MovieRow({
         {/* Horizontal Scrollable Track */}
         <div
           ref={rowRef}
-          className="scrollbar-hide flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pt-3 pb-4 sm:gap-4 sm:px-8 lg:px-14"
+          className="scrollbar-hide flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-6 pt-3 pb-4 sm:gap-4 sm:px-10 lg:px-[72px]"
         >
           {movies.map((movie, index) => (
             <MovieCard
