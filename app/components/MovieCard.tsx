@@ -19,7 +19,7 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
   return (
     <>
       <article className="group relative w-[224px] shrink-0 snap-start sm:w-[268px] md:w-[315px]">
-        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-white/10 bg-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:border-red-500/50 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(229,9,20,0.22)]">
+        <div className="relative aspect-[1.74033/1] w-full overflow-hidden rounded-[12px] border border-white/10 bg-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:border-red-500/50 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(229,9,20,0.22)]">
           <Link
             href={`/watch/${movie.id}`}
             aria-label={`Assistir ${movie.title}`}
