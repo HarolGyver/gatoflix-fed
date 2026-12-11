@@ -52,6 +52,26 @@ export async function getFeaturedMovies(limit = 10): Promise<Movies> {
   return FEATURED_MOVIES.slice(0, limit);
 }
 
+export async function getTopTenSeries(): Promise<Movies> {
+  "use cache";
+  cacheLife("hours");
+
+  const seen = new Set<number>();
+  const combined: Movies = [];
+
+  for (const movie of [...FEATURED_MOVIES, ...CATALOG_MOVIES]) {
+    if (!seen.has(movie.id)) {
+      seen.add(movie.id);
+      combined.push(movie);
+    }
+    if (combined.length === 10) {
+      break;
+    }
+  }
+
+  return combined;
+}
+
 export async function getMoviesByGenre(
   genre: string,
   options?: RequestOptions

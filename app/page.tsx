@@ -3,10 +3,12 @@ import { Banner } from "./components/Banner";
 import { Footer } from "./components/Footer";
 import Header from "./components/Header";
 import { MovieRow } from "./components/MovieRow";
+import { TopTenRow } from "./components/TopTenRow";
 import {
   getFeaturedMovie,
   getFeaturedMovies,
   getMoviesByGenre,
+  getTopTenSeries,
 } from "./service/MovieService";
 
 const GENRE_ROWS = [
@@ -18,14 +20,16 @@ const GENRE_ROWS = [
 ];
 
 export default async function Home() {
-  const [featuredMovie, trendingMovies, ...genreRows] = await Promise.all([
-    getFeaturedMovie("107"),
-    getFeaturedMovies(10),
-    ...GENRE_ROWS.map(async ({ title, genre }) => {
-      const movies = await getMoviesByGenre(genre, { _limit: 12 });
-      return { title, genre, movies };
-    }),
-  ]);
+  const [featuredMovie, trendingMovies, topTenSeries, ...genreRows] =
+    await Promise.all([
+      getFeaturedMovie("107"),
+      getFeaturedMovies(10),
+      getTopTenSeries(),
+      ...GENRE_ROWS.map(async ({ title, genre }) => {
+        const movies = await getMoviesByGenre(genre, { _limit: 12 });
+        return { title, genre, movies };
+      }),
+    ]);
 
   return (
     <div className="relative min-h-screen bg-[#141414]">
@@ -55,6 +59,11 @@ export default async function Home() {
               showRanks
             />
           </div>
+
+          <TopTenRow
+            sectionTitle="Brasil: top 10 em séries hoje"
+            movies={topTenSeries}
+          />
 
           {genreRows.map((row) => (
             <MovieRow

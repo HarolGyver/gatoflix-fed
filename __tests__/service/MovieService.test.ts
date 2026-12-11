@@ -8,6 +8,7 @@ import {
   getFeaturedMovie,
   getMovieById,
   getMoviesByGenre,
+  getTopTenSeries,
   searchMovies,
 } from "@/app/service/MovieService";
 
@@ -42,5 +43,11 @@ describe("MovieService", () => {
   it("searches movies by title and genre", async () => {
     const results = await searchMovies("Chosen", "Drama");
     expect(results.some((m) => m.id === 107)).toBe(true);
+  });
+
+  it("returns 10 unique titles for Top 10 series", async () => {
+    const topTen = await getTopTenSeries();
+    expect(topTen).toHaveLength(10);
+    expect(new Set(topTen.map((m) => m.id)).size).toBe(10);
   });
 });
