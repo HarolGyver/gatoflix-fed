@@ -67,7 +67,7 @@ export function MovieRow({
         {/* Horizontal Scrollable Track */}
         <div
           ref={rowRef}
-          className="scrollbar-hide flex snap-x snap-mandatory gap-2 overflow-x-auto px-6 pt-3 pb-4 sm:px-10 lg:px-[72px]"
+          className="scrollbar-hide flex snap-x snap-mandatory scroll-px-6 gap-2 overflow-x-auto px-6 pt-3 pb-4 sm:scroll-px-10 sm:px-10 lg:scroll-px-[72px] lg:px-[72px]"
         >
           {movies.map((movie, index) => (
             <MovieCard
