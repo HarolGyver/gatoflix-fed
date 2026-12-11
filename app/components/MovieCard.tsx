@@ -18,8 +18,8 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
 
   return (
     <>
-      <article className="group relative w-[232px] shrink-0 snap-start sm:w-[267px] md:w-[297px]">
-        <div className="relative aspect-[3/2] w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:border-red-500/50 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(229,9,20,0.22)]">
+      <article className="group relative w-[224px] shrink-0 snap-start sm:w-[268px] md:w-[315px]">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-white/10 bg-zinc-900 shadow-lg transition-all duration-300 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03] group-hover:border-red-500/50 group-hover:shadow-[0_18px_40px_rgba(0,0,0,0.85),0_0_25px_rgba(229,9,20,0.22)]">
           <Link
             href={`/watch/${movie.id}`}
             aria-label={`Assistir ${movie.title}`}
@@ -30,7 +30,7 @@ export function MovieCard({ movie, rank }: MovieCardProps) {
                 alt={movie.title}
                 src={movie.thumbFileURL || movie.bannerFileURL}
                 fill
-                sizes="(max-width: 640px) 232px, (max-width: 768px) 267px, 297px"
+                sizes="(max-width: 640px) 224px, (max-width: 768px) 268px, 315px"
                 onError={() => setImageFailed(true)}
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
