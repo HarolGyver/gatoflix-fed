@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,18 +12,27 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const cinzel = Cinzel({
+  variable: "--font-cinzel",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  title: "GatoFlix",
-  description: "Front-end da plataforma de streaming GatoFlix",
+  title: "GatoFlix TV — Streaming Cinematográfico",
+  description:
+    "Plataforma de streaming GatoFlix TV com catálogo de séries e filmes em alta definição, áudio espacial e destaques como The Chosen 6ª Temporada.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col overflow-x-hidden bg-[#0a0a0c] font-sans text-white antialiased selection:bg-red-600/80 selection:text-white">
+        {children}
+      </body>
     </html>
   );
 }
