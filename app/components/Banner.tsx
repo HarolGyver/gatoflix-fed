@@ -13,6 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect, useMemo, useState } from "react";
 import type { Movie } from "@/app/types/movie";
+import { getSafeTrailerUrl } from "@/app/utils/externalUrl";
 import { MovieDetailsModal } from "./MovieDetailsModal";
 import { MovieRating } from "./MovieRating";
 
@@ -82,6 +83,7 @@ export function Banner({ movies, movie }: BannerProps) {
     ? `${activeMovie.seasons} temporada${activeMovie.seasons > 1 ? "s" : ""}`
     : null;
   const isSeries = Boolean(activeMovie.seasons || activeMovie.episodes?.length);
+  const safeTrailerUrl = getSafeTrailerUrl(activeMovie.trailerUrl);
 
   const toggleMyList = () => {
     setMyListById((prev) => ({
@@ -226,13 +228,25 @@ export function Banner({ movies, movie }: BannerProps) {
 
               {/* Floating Action Bar */}
               <div className="flex animate-fade-up flex-wrap items-center gap-3 pt-1 [animation-delay:260ms]">
-                <Link
-                  href={`/watch/${activeMovie.id}`}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
-                >
-                  <Play className="h-5 w-5 fill-black" />
-                  {isSeries ? "Próximo episódio" : "Assistir agora"}
-                </Link>
+                {safeTrailerUrl ? (
+                  <a
+                    href={safeTrailerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
+                  >
+                    <Play className="h-5 w-5 fill-black" />
+                    {isSeries ? "Próximo episódio" : "Assistir agora"}
+                  </a>
+                ) : (
+                  <Link
+                    href={`/watch/${activeMovie.id}`}
+                    className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
+                  >
+                    <Play className="h-5 w-5 fill-black" />
+                    {isSeries ? "Próximo episódio" : "Assistir agora"}
+                  </Link>
+                )}
 
                 <button
                   type="button"

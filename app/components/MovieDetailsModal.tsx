@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useEffect } from "react";
 import type { Movie } from "@/app/types/movie";
+import { getSafeTrailerUrl } from "@/app/utils/externalUrl";
 import { MovieRating } from "./MovieRating";
 
 interface MovieDetailsModalProps {
@@ -48,6 +49,7 @@ export function MovieDetailsModal({
   if (!isOpen) return null;
 
   const episodes = movie.episodes ?? [];
+  const safeTrailerUrl = getSafeTrailerUrl(movie.trailerUrl);
 
   return (
     <div
@@ -105,13 +107,29 @@ export function MovieDetailsModal({
             </h2>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <Link
-                href={`/watch/${movie.id}`}
-                className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-bold text-black shadow-lg transition hover:scale-[1.02] hover:bg-zinc-200"
-              >
-                <Play className="h-4 w-4 fill-black" />
-                {episodes.length > 0 ? "Assistir próximo episódio" : "Assistir"}
-              </Link>
+              {safeTrailerUrl ? (
+                <a
+                  href={safeTrailerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-bold text-black shadow-lg transition hover:scale-[1.02] hover:bg-zinc-200"
+                >
+                  <Play className="h-4 w-4 fill-black" />
+                  {episodes.length > 0
+                    ? "Assistir próximo episódio"
+                    : "Assistir"}
+                </a>
+              ) : (
+                <Link
+                  href={`/watch/${movie.id}`}
+                  className="inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-bold text-black shadow-lg transition hover:scale-[1.02] hover:bg-zinc-200"
+                >
+                  <Play className="h-4 w-4 fill-black" />
+                  {episodes.length > 0
+                    ? "Assistir próximo episódio"
+                    : "Assistir"}
+                </Link>
+              )}
 
               {onToggleList && (
                 <button

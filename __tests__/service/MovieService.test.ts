@@ -24,6 +24,9 @@ describe("MovieService", () => {
     expect(featured.maturityRating).toBe("A16");
     expect(featured.topRank).toBe(5);
     expect(featured.bannerFileURL).toBe("/TheChosen_S6.avif");
+    expect(featured.trailerUrl).toBe(
+      "https://www.youtube.com/watch?v=Yzs9vTdPeQM"
+    );
     expect(featured.episodes).toHaveLength(6);
   });
 
