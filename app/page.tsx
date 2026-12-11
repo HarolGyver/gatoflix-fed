@@ -5,8 +5,8 @@ import Header from "./components/Header";
 import { MovieRow } from "./components/MovieRow";
 import { TopTenRow } from "./components/TopTenRow";
 import {
-  getFeaturedMovie,
   getFeaturedMovies,
+  getHeroBanners,
   getMoviesByGenre,
   getTopTenSeries,
 } from "./service/MovieService";
@@ -20,9 +20,9 @@ const GENRE_ROWS = [
 ];
 
 export default async function Home() {
-  const [featuredMovie, trendingMovies, topTenSeries, ...genreRows] =
+  const [heroBanners, trendingMovies, topTenSeries, ...genreRows] =
     await Promise.all([
-      getFeaturedMovie("107"),
+      getHeroBanners(),
       getFeaturedMovies(10),
       getTopTenSeries(),
       ...GENRE_ROWS.map(async ({ title, genre }) => {
@@ -49,7 +49,7 @@ export default async function Home() {
       <Header />
 
       <main className="relative z-10 pb-8">
-        <Banner movie={featuredMovie} />
+        <Banner movies={heroBanners} />
 
         <div className="relative z-20 mt-2 space-y-6 sm:mt-4">
           <div id="em-alta" className="scroll-mt-24">

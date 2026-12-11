@@ -40,6 +40,15 @@ export async function getFeaturedMovie(id = "107"): Promise<Movie> {
   return local;
 }
 
+export async function getHeroBanners(): Promise<Movies> {
+  "use cache";
+  cacheLife("hours");
+
+  const heroIds = ["107", "108", "109"];
+  const banners = await Promise.all(heroIds.map((id) => getFeaturedMovie(id)));
+  return banners;
+}
+
 export async function getFeaturedMovies(limit = 10): Promise<Movies> {
   "use cache";
   cacheLife("hours");
