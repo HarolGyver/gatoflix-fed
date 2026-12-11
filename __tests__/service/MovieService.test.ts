@@ -6,6 +6,7 @@ vi.mock("next/cache", () => ({
 
 import {
   getFeaturedMovie,
+  getHeroBanners,
   getMovieById,
   getMoviesByGenre,
   getTopTenSeries,
@@ -49,5 +50,19 @@ describe("MovieService", () => {
     const topTen = await getTopTenSeries();
     expect(topTen).toHaveLength(10);
     expect(new Set(topTen.map((m) => m.id)).size).toBe(10);
+  });
+
+  it("returns The Chosen, Dexter, and Breaking Bad as rotating hero banners", async () => {
+    const banners = await getHeroBanners();
+    expect(banners.map((m) => m.title)).toEqual([
+      "The Chosen",
+      "Dexter",
+      "Breaking Bad",
+    ]);
+    expect(banners.map((m) => m.bannerFileURL)).toEqual([
+      "/TheChosen_S6.avif",
+      "/dexter.jpeg",
+      "/breaking_bad.webp",
+    ]);
   });
 });

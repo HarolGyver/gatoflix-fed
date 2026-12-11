@@ -65,6 +65,137 @@
       ]
     },
     {
+      "id": 108,
+      "title": "Dexter",
+      "tagline": "8 Temporadas · Série completa",
+      "description": "Dexter Morgan é um analista forense de padrões de sangue da polícia de Miami que leva uma vida dupla como assassino em série vigilante, caçando criminosos que escaparam da justiça sob o rigoroso Código de Harry.",
+      "yearLaunched": "2006",
+      "seasons": 8,
+      "quality": "HD",
+      "audio": "Áudio Espacial",
+      "maturityRating": "18",
+      "rating": "18",
+      "topRank": 2,
+      "link": "/watch/108",
+      "castMembers": [
+        "Michael C. Hall",
+        "Jennifer Carpenter",
+        "David Zayas",
+        "James Remar",
+        "C.S. Lee",
+        "Julie Benz"
+      ],
+      "genres": ["Drama", "Crime", "Suspense"],
+      "thumbFileURL": "/dexter.jpeg",
+      "bannerFileURL": "/dexter.jpeg",
+      "videoFileURL": "https://stream.mux.com/VZtzUzGRv02OhRnZCxcNg49OilvolTqdnFLEqBsTwaxU/low.mp4",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Dexter",
+          "duration": "53 min",
+          "synopsis": "Durante o dia, Dexter analisa vestígios de sangue para a polícia de Miami; à noite, aplica o Código de Harry contra criminosos impunes."
+        },
+        {
+          "number": 2,
+          "title": "Crocodilo",
+          "duration": "55 min",
+          "synopsis": "Enquanto investiga o caso do Assassino do Caminhão de Gelo, Dexter descobre que alguém em Miami conhece seu segredo."
+        },
+        {
+          "number": 3,
+          "title": "O Código de Harry",
+          "duration": "52 min",
+          "synopsis": "Lembranças de seu pai adotivo moldam cada decisão de Dexter diante de uma investigação que se aproxima demais de sua vida pessoal."
+        },
+        {
+          "number": 4,
+          "title": "Mãos de Sangue",
+          "duration": "54 min",
+          "synopsis": "Debra tenta provar seu valor na divisão de homicídios enquanto Angel Batista encontra uma pista inesperada."
+        },
+        {
+          "number": 5,
+          "title": "O Passageiro Sombrio",
+          "duration": "56 min",
+          "synopsis": "O contraste entre o laboratório forense e seus impulsos vigilantes coloca Dexter em rota de colisão com um novo rival."
+        },
+        {
+          "number": 6,
+          "title": "Nascido Livre",
+          "duration": "58 min",
+          "synopsis": "A verdade sobre o passado de Dexter vem à tona em um confronto decisivo sob as luzes de Miami."
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "title": "Breaking Bad",
+      "tagline": "5 Temporadas · 62 episódios",
+      "description": "Diagnosticado com câncer de pulmão terminal em Albuquerque, o professor de química Walter White se une ao ex-aluno Jesse Pinkman para produzir metanfetamina de altíssima pureza e garantir o futuro da família — desencadeando uma descida implacável por poder, orgulho e corrupção.",
+      "yearLaunched": "2008",
+      "seasons": 5,
+      "quality": "4K UHD",
+      "audio": "Áudio Espacial",
+      "maturityRating": "18",
+      "rating": "18",
+      "topRank": 1,
+      "link": "/watch/109",
+      "castMembers": [
+        "Bryan Cranston",
+        "Aaron Paul",
+        "Anna Gunn",
+        "Dean Norris",
+        "Bob Odenkirk",
+        "Giancarlo Esposito",
+        "Jonathan Banks",
+        "Betsy Brandt",
+        "RJ Mitte"
+      ],
+      "genres": ["Drama", "Crime", "Thriller"],
+      "thumbFileURL": "/breaking_bad.webp",
+      "bannerFileURL": "/breaking_bad.webp",
+      "videoFileURL": "https://stream.mux.com/VZtzUzGRv02OhRnZCxcNg49OilvolTqdnFLEqBsTwaxU/low.mp4",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Piloto",
+          "duration": "58 min",
+          "synopsis": "Após receber o diagnóstico de câncer terminal, Walter White decide usar seu talento em química para assegurar o futuro financeiro da família."
+        },
+        {
+          "number": 2,
+          "title": "Heisenberg",
+          "duration": "48 min",
+          "synopsis": "Walter adota um novo codinome e testa os limites do submundo de Albuquerque ao lado de Jesse Pinkman."
+        },
+        {
+          "number": 3,
+          "title": "Melhor Chamar o Saul",
+          "duration": "47 min",
+          "synopsis": "Quando a pressão da DEA e de Hank Schrader aumenta, a dupla recorre ao excêntrico advogado Saul Goodman."
+        },
+        {
+          "number": 4,
+          "title": "Los Pollos Hermanos",
+          "duration": "49 min",
+          "synopsis": "Uma proposta do meticuloso Gus Fring eleva a operação a uma escala que ameaça tudo o que Walter ainda valoriza."
+        },
+        {
+          "number": 5,
+          "title": "Diga Meu Nome",
+          "duration": "48 min",
+          "synopsis": "No auge de seu império, o orgulho de Walter colide diretamente com a desconfiança de Mike Ehrmantraut e Jesse."
+        },
+        {
+          "number": 6,
+          "title": "Ozymandias",
+          "duration": "48 min",
+          "synopsis": "Todas as escolhas feitas desde o deserto do Novo México cobram seu preço final em um dos capítulos mais intensos da TV."
+        }
+      ]
+    },
+    {
       "id": 101,
       "title": "Squid Game",
       "description": "Hundreds of cash-strapped players accept a strange invitation to compete in children's games. Inside, a tempting prize awaits — with deadly high stakes.",
@@ -205,6 +336,137 @@
           "title": "O Caminho da Via Dolorosa",
           "duration": "68 min",
           "synopsis": "Com a sentença proclamada, começa a caminhada final pelas ruas de Jerusalém sob os olhares de soldados romanos e discípulos."
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "title": "Dexter",
+      "tagline": "8 Temporadas · Série completa",
+      "description": "Dexter Morgan é um analista forense de padrões de sangue da polícia de Miami que leva uma vida dupla como assassino em série vigilante, caçando criminosos que escaparam da justiça sob o rigoroso Código de Harry.",
+      "yearLaunched": "2006",
+      "seasons": 8,
+      "quality": "HD",
+      "audio": "Áudio Espacial",
+      "maturityRating": "18",
+      "rating": "18",
+      "topRank": 2,
+      "link": "/watch/108",
+      "castMembers": [
+        "Michael C. Hall",
+        "Jennifer Carpenter",
+        "David Zayas",
+        "James Remar",
+        "C.S. Lee",
+        "Julie Benz"
+      ],
+      "genres": ["Drama", "Crime", "Suspense"],
+      "thumbFileURL": "/dexter.jpeg",
+      "bannerFileURL": "/dexter.jpeg",
+      "videoFileURL": "https://stream.mux.com/VZtzUzGRv02OhRnZCxcNg49OilvolTqdnFLEqBsTwaxU/low.mp4",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Dexter",
+          "duration": "53 min",
+          "synopsis": "Durante o dia, Dexter analisa vestígios de sangue para a polícia de Miami; à noite, aplica o Código de Harry contra criminosos impunes."
+        },
+        {
+          "number": 2,
+          "title": "Crocodilo",
+          "duration": "55 min",
+          "synopsis": "Enquanto investiga o caso do Assassino do Caminhão de Gelo, Dexter descobre que alguém em Miami conhece seu segredo."
+        },
+        {
+          "number": 3,
+          "title": "O Código de Harry",
+          "duration": "52 min",
+          "synopsis": "Lembranças de seu pai adotivo moldam cada decisão de Dexter diante de uma investigação que se aproxima demais de sua vida pessoal."
+        },
+        {
+          "number": 4,
+          "title": "Mãos de Sangue",
+          "duration": "54 min",
+          "synopsis": "Debra tenta provar seu valor na divisão de homicídios enquanto Angel Batista encontra uma pista inesperada."
+        },
+        {
+          "number": 5,
+          "title": "O Passageiro Sombrio",
+          "duration": "56 min",
+          "synopsis": "O contraste entre o laboratório forense e seus impulsos vigilantes coloca Dexter em rota de colisão com um novo rival."
+        },
+        {
+          "number": 6,
+          "title": "Nascido Livre",
+          "duration": "58 min",
+          "synopsis": "A verdade sobre o passado de Dexter vem à tona em um confronto decisivo sob as luzes de Miami."
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "title": "Breaking Bad",
+      "tagline": "5 Temporadas · 62 episódios",
+      "description": "Diagnosticado com câncer de pulmão terminal em Albuquerque, o professor de química Walter White se une ao ex-aluno Jesse Pinkman para produzir metanfetamina de altíssima pureza e garantir o futuro da família — desencadeando uma descida implacável por poder, orgulho e corrupção.",
+      "yearLaunched": "2008",
+      "seasons": 5,
+      "quality": "4K UHD",
+      "audio": "Áudio Espacial",
+      "maturityRating": "18",
+      "rating": "18",
+      "topRank": 1,
+      "link": "/watch/109",
+      "castMembers": [
+        "Bryan Cranston",
+        "Aaron Paul",
+        "Anna Gunn",
+        "Dean Norris",
+        "Bob Odenkirk",
+        "Giancarlo Esposito",
+        "Jonathan Banks",
+        "Betsy Brandt",
+        "RJ Mitte"
+      ],
+      "genres": ["Drama", "Crime", "Thriller"],
+      "thumbFileURL": "/breaking_bad.webp",
+      "bannerFileURL": "/breaking_bad.webp",
+      "videoFileURL": "https://stream.mux.com/VZtzUzGRv02OhRnZCxcNg49OilvolTqdnFLEqBsTwaxU/low.mp4",
+      "episodes": [
+        {
+          "number": 1,
+          "title": "Piloto",
+          "duration": "58 min",
+          "synopsis": "Após receber o diagnóstico de câncer terminal, Walter White decide usar seu talento em química para assegurar o futuro financeiro da família."
+        },
+        {
+          "number": 2,
+          "title": "Heisenberg",
+          "duration": "48 min",
+          "synopsis": "Walter adota um novo codinome e testa os limites do submundo de Albuquerque ao lado de Jesse Pinkman."
+        },
+        {
+          "number": 3,
+          "title": "Melhor Chamar o Saul",
+          "duration": "47 min",
+          "synopsis": "Quando a pressão da DEA e de Hank Schrader aumenta, a dupla recorre ao excêntrico advogado Saul Goodman."
+        },
+        {
+          "number": 4,
+          "title": "Los Pollos Hermanos",
+          "duration": "49 min",
+          "synopsis": "Uma proposta do meticuloso Gus Fring eleva a operação a uma escala que ameaça tudo o que Walter ainda valoriza."
+        },
+        {
+          "number": 5,
+          "title": "Diga Meu Nome",
+          "duration": "48 min",
+          "synopsis": "No auge de seu império, o orgulho de Walter colide diretamente com a desconfiança de Mike Ehrmantraut e Jesse."
+        },
+        {
+          "number": 6,
+          "title": "Ozymandias",
+          "duration": "48 min",
+          "synopsis": "Todas as escolhas feitas desde o deserto do Novo México cobram seu preço final em um dos capítulos mais intensos da TV."
         }
       ]
     },

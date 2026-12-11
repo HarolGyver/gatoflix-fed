@@ -11,51 +11,140 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import type { Movie } from "@/app/types/movie";
 import { MovieDetailsModal } from "./MovieDetailsModal";
 import { MovieRating } from "./MovieRating";
 
-export function Banner({ movie }: { movie: Movie }) {
-  const [inMyList, setInMyList] = useState(false);
-  const [isLiked, setIsLiked] = useState(false);
+const ROTATION_INTERVAL_MS = 30_000;
+
+interface BannerProps {
+  movies?: Movie[];
+  movie?: Movie;
+}
+
+function getBannerVisualConfig(movie: Movie) {
+  switch (movie.id) {
+    case 108: // Dexter
+      return {
+        imagePosition: "object-[58%_15%] sm:object-[62%_12%]",
+        titleGradient: "from-[#fff5f5] via-[#f87171] to-[#dc2626]",
+        subtitleColor: "text-red-200/90",
+        ambientGlow: "bg-red-700/20",
+      };
+    case 109: // Breaking Bad
+      return {
+        imagePosition: "object-[76%_18%] sm:object-right",
+        titleGradient: "from-[#fef08a] via-[#facc15] to-[#ca8a04]",
+        subtitleColor: "text-amber-200/95",
+        ambientGlow: "bg-amber-500/18",
+      };
+    default: // The Chosen
+      return {
+        imagePosition: "object-[78%_20%] sm:object-right",
+        titleGradient: "from-[#f6e3ba] via-[#e2c27e] to-[#b8924a]",
+        subtitleColor: "text-amber-100/90",
+        ambientGlow: "bg-red-700/12",
+      };
+  }
+}
+
+export function Banner({ movies, movie }: BannerProps) {
+  const slides = useMemo(() => {
+    if (movies && movies.length > 0) return movies;
+    return movie ? [movie] : [];
+  }, [movies, movie]);
+
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [myListById, setMyListById] = useState<Record<number, boolean>>({});
+  const [likedById, setLikedById] = useState<Record<number, boolean>>({});
   const [isMuted, setIsMuted] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const seasonsLabel = movie.seasons
-    ? `${movie.seasons} temporada${movie.seasons > 1 ? "s" : ""}`
+  // Rotate automatically every 30 seconds (paused while Details Modal is open)
+  useEffect(() => {
+    if (slides.length <= 1 || isModalOpen) return;
+
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % slides.length);
+    }, ROTATION_INTERVAL_MS);
+
+    return () => clearInterval(timer);
+  }, [slides.length, isModalOpen, activeIndex]);
+
+  const activeMovie = slides[activeIndex] ?? slides[0];
+  if (!activeMovie) return null;
+
+  const visual = getBannerVisualConfig(activeMovie);
+  const inMyList = Boolean(myListById[activeMovie.id]);
+  const isLiked = Boolean(likedById[activeMovie.id]);
+  const seasonsLabel = activeMovie.seasons
+    ? `${activeMovie.seasons} temporada${activeMovie.seasons > 1 ? "s" : ""}`
     : null;
-  const isSeries = Boolean(movie.seasons || movie.episodes?.length);
+  const isSeries = Boolean(activeMovie.seasons || activeMovie.episodes?.length);
+
+  const toggleMyList = () => {
+    setMyListById((prev) => ({
+      ...prev,
+      [activeMovie.id]: !prev[activeMovie.id],
+    }));
+  };
+
+  const toggleLike = () => {
+    setLikedById((prev) => ({
+      ...prev,
+      [activeMovie.id]: !prev[activeMovie.id],
+    }));
+  };
 
   return (
     <>
       <div className="px-6 pt-[84px] pb-4 sm:px-10 sm:pt-[92px] sm:pb-6 lg:px-[5vw] lg:pb-9">
         <section
-          aria-label={`Destaque: ${movie.title}`}
+          aria-label={`Destaque: ${activeMovie.title}`}
           className="relative flex min-h-[76vh] w-full items-end overflow-hidden rounded-[12px] border border-white/[0.08] pt-20 pb-12 shadow-[10px_20px_32px_0px_rgba(0,0,0,0.45)] sm:min-h-[82vh] sm:rounded-[20px] sm:pb-16 lg:min-h-[86vh] lg:rounded-[24px] lg:pb-20"
         >
-          {/* Full-bleed animated Ken Burns artwork */}
+          {/* Full-bleed cross-fading Ken Burns artwork layers */}
           <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-[#141414]">
-            <Image
-              src={movie.bannerFileURL}
-              alt={movie.title}
-              fill
-              priority
-              sizes="100vw"
-              className="animate-ken-burns object-cover object-[78%_20%] sm:object-right"
-            />
+            {slides.map((slide, index) => {
+              const slideVisual = getBannerVisualConfig(slide);
+              const isActive = index === activeIndex;
+              return (
+                <div
+                  key={slide.id}
+                  aria-hidden={!isActive}
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                    isActive ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={slide.bannerFileURL}
+                    alt={slide.title}
+                    fill
+                    priority={index === 0}
+                    sizes="100vw"
+                    className={`animate-ken-burns object-cover ${slideVisual.imagePosition}`}
+                  />
+                </div>
+              );
+            })}
 
             {/* Cinematic left-to-right mask keeping right artwork vivid while absorbing left poster text */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0c] via-[#0a0a0c]/92 via-42% to-transparent" />
             {/* Top-to-bottom subtle header contrast & deep bottom fade into catalog rows */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent via-35% to-[#0a0a0c]" />
             <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/85 to-transparent" />
-            {/* Ambient warm crimson/gold glow */}
-            <div className="absolute top-1/4 left-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-red-700/12 blur-[120px]" />
+            {/* Ambient accent glow */}
+            <div
+              className={`absolute top-1/4 left-1/4 h-96 w-96 -translate-x-1/2 rounded-full blur-[120px] transition-colors duration-1000 ${visual.ambientGlow}`}
+            />
           </div>
 
           {/* Hero Foreground Content */}
-          <div className="relative z-10 w-full px-6 font-banner-body sm:px-10 lg:px-12">
+          <div
+            key={activeMovie.id}
+            className="relative z-10 w-full px-6 font-banner-body sm:px-10 lg:px-12"
+          >
             <div className="max-w-3xl space-y-5">
               {/* Eyebrow Badges */}
               <div className="flex animate-fade-up flex-wrap items-center gap-3">
@@ -64,14 +153,14 @@ export function Banner({ movie }: { movie: Movie }) {
                   {isSeries ? "Série GatoFlix" : "Original GatoFlix"}
                 </span>
 
-                {movie.topRank && (
+                {activeMovie.topRank && (
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-xs font-semibold text-zinc-100 backdrop-blur-md">
                     <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-black tracking-wider uppercase">
-                      TOP {movie.topRank}
+                      TOP {activeMovie.topRank}
                     </span>
                     <span>
-                      Top {movie.topRank} em {isSeries ? "séries" : "filmes"}{" "}
-                      hoje
+                      Top {activeMovie.topRank} em{" "}
+                      {isSeries ? "séries" : "filmes"} hoje
                     </span>
                   </span>
                 )}
@@ -79,12 +168,18 @@ export function Banner({ movie }: { movie: Movie }) {
 
               {/* Monumental Display Title */}
               <div className="animate-fade-up space-y-1.5 [animation-delay:80ms]">
-                <h1 className="bg-gradient-to-b from-[#f6e3ba] via-[#e2c27e] to-[#b8924a] bg-clip-text font-banner-title text-4xl leading-[0.95] font-black tracking-[-0.02em] text-transparent uppercase drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)] sm:text-6xl lg:text-7xl">
-                  {movie.title}
+                <h1
+                  className={`bg-gradient-to-b ${visual.titleGradient} bg-clip-text font-banner-title text-4xl leading-[0.95] font-black tracking-[-0.02em] text-transparent uppercase drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)] sm:text-6xl lg:text-7xl`}
+                >
+                  {activeMovie.title}
                 </h1>
-                {movie.seasons && (
-                  <p className="font-banner-title text-lg leading-[0.95] font-extrabold tracking-[0.14em] text-amber-100/90 uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-2xl">
-                    {movie.seasons}ª Temporada
+                {activeMovie.seasons && (
+                  <p
+                    className={`font-banner-title text-lg leading-[0.95] font-extrabold tracking-[0.14em] uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] sm:text-2xl ${visual.subtitleColor}`}
+                  >
+                    {activeMovie.id === 107
+                      ? `${activeMovie.seasons}ª Temporada`
+                      : `${activeMovie.seasons} Temporadas`}
                   </p>
                 )}
               </div>
@@ -92,7 +187,7 @@ export function Banner({ movie }: { movie: Movie }) {
               {/* Metadata Strip */}
               <div className="flex animate-fade-up flex-wrap items-center gap-2.5 text-xs font-semibold text-zinc-200 [animation-delay:140ms] sm:text-sm">
                 <span className="font-semibold text-emerald-400">
-                  {movie.yearLaunched}
+                  {activeMovie.yearLaunched}
                 </span>
 
                 {seasonsLabel && (
@@ -106,31 +201,33 @@ export function Banner({ movie }: { movie: Movie }) {
 
                 <span className="text-zinc-500">·</span>
                 <span className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[11px] font-semibold tracking-wider uppercase backdrop-blur-sm">
-                  {movie.quality ?? "HD"}
+                  {activeMovie.quality ?? "HD"}
                 </span>
 
                 <span className="rounded border border-white/25 bg-white/10 px-2 py-0.5 text-[11px] font-semibold backdrop-blur-sm">
-                  {movie.audio ?? "Áudio Espacial"}
+                  {activeMovie.audio ?? "Áudio Espacial"}
                 </span>
 
-                <MovieRating rating={movie.maturityRating ?? movie.rating} />
+                <MovieRating
+                  rating={activeMovie.maturityRating ?? activeMovie.rating}
+                />
 
-                {movie.topRank && (
+                {activeMovie.topRank && (
                   <span className="rounded bg-red-600/90 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">
-                    Top {movie.topRank}
+                    Top {activeMovie.topRank}
                   </span>
                 )}
               </div>
 
               {/* Synopsis */}
               <p className="max-w-2xl animate-fade-up text-sm leading-6 font-normal text-white drop-shadow [animation-delay:200ms] sm:text-base sm:leading-7 lg:text-[20px] lg:leading-[30px]">
-                {movie.description}
+                {activeMovie.description}
               </p>
 
               {/* Floating Action Bar */}
               <div className="flex animate-fade-up flex-wrap items-center gap-3 pt-1 [animation-delay:260ms]">
                 <Link
-                  href={`/watch/${movie.id}`}
+                  href={`/watch/${activeMovie.id}`}
                   className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_rgba(255,255,255,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-200 active:translate-y-0 sm:px-7 sm:text-base"
                 >
                   <Play className="h-5 w-5 fill-black" />
@@ -150,7 +247,7 @@ export function Banner({ movie }: { movie: Movie }) {
                 <div className="flex items-center gap-2.5 pl-0 sm:pl-1">
                   <button
                     type="button"
-                    onClick={() => setInMyList((prev) => !prev)}
+                    onClick={toggleMyList}
                     title={
                       inMyList ? "Na sua lista" : "Adicionar à Minha Lista"
                     }
@@ -175,7 +272,7 @@ export function Banner({ movie }: { movie: Movie }) {
 
                   <button
                     type="button"
-                    onClick={() => setIsLiked((prev) => !prev)}
+                    onClick={toggleLike}
                     title={isLiked ? "Curtido" : "Curtir"}
                     aria-label={isLiked ? "Remover curtida" : "Curtir"}
                     aria-pressed={isLiked}
@@ -216,29 +313,57 @@ export function Banner({ movie }: { movie: Movie }) {
                 <p>
                   <span className="font-semibold text-zinc-500">Elenco: </span>
                   <span className="text-zinc-200">
-                    {movie.castMembers.slice(0, 4).join(", ")}
+                    {activeMovie.castMembers.slice(0, 5).join(", ")}
                   </span>
                 </p>
                 <p>
                   <span className="font-semibold text-zinc-500">Gêneros: </span>
                   <span className="text-zinc-200">
-                    {movie.genres.join(" · ")}
+                    {activeMovie.genres.join(" · ")}
                   </span>
                 </p>
               </div>
             </div>
           </div>
+
+          {/* Rotating Slide Indicators */}
+          {slides.length > 1 && (
+            <div
+              role="tablist"
+              aria-label="Selecionar destaque principal"
+              className="absolute right-6 bottom-6 z-20 flex items-center gap-2 sm:right-10 sm:bottom-8 lg:right-12"
+            >
+              {slides.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Exibir banner ${slide.title}`}
+                    onClick={() => setActiveIndex(index)}
+                    className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-10 bg-white shadow-[0_0_12px_rgba(255,255,255,0.6)]"
+                        : "w-3 bg-white/35 hover:bg-white/65"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          )}
         </section>
       </div>
 
       <MovieDetailsModal
-        movie={movie}
+        movie={activeMovie}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         inMyList={inMyList}
-        onToggleList={() => setInMyList((prev) => !prev)}
+        onToggleList={toggleMyList}
         isLiked={isLiked}
-        onToggleLike={() => setIsLiked((prev) => !prev)}
+        onToggleLike={toggleLike}
       />
     </>
   );
