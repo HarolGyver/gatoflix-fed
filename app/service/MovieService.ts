@@ -1,0 +1,111 @@
+import { cacheLife } from "next/cache";
+import {
+  CATALOG_MOVIES,
+  FEATURED_MOVIES,
+  filterMoviesByGenreLocally,
+  findFeaturedLocally,
+  findMovieLocally,
+  searchMoviesLocally,
+} from "@/app/data/catalog";
+import type { Movie, Movies } from "@/app/types/movie";
+import { type RequestOptions, apiRequest } from "./ApiRequest";
+
+export async function getMovieById(id: string): Promise<Movie | null> {
+  "use cache";
+  cacheLife("hours");
+
+  const safeId = encodeURIComponent(id);
+  const remoteMovie = await apiRequest<Movie>(`movies/${safeId}`);
+  if (remoteMovie) {
+    return remoteMovie;
+  }
+
+  return findMovieLocally(id);
+}
+
+export async function getFeaturedMovie(id = "107"): Promise<Movie> {
+  "use cache";
+  cacheLife("hours");
+
+  const safeId = encodeURIComponent(id);
+  const remoteFeatured = await apiRequest<Movie>(`featured/${safeId}`);
+  if (remoteFeatured) {
+    return remoteFeatured;
+  }
+
+  const local = findFeaturedLocally(id);
+  if (!local) {
+    throw new Error("No featured movie available in catalog.");
+  }
+  return local;
+}
+
+export async function getFeaturedMovies(limit = 10): Promise<Movies> {
+  "use cache";
+  cacheLife("hours");
+
+  const remote = await apiRequest<Movies>("featured", {}, { _limit: limit });
+  if (remote && remote.length > 0) {
+    return remote.slice(0, limit);
+  }
+
+  return FEATURED_MOVIES.slice(0, limit);
+}
+
+export async function getMoviesByGenre(
+  genre: string,
+  options?: RequestOptions
+): Promise<Movies> {
+  "use cache";
+  cacheLife("hours");
+
+  const limit = options?._limit ?? 10;
+  const remote = await apiRequest<Movies>(
+    "movies",
+    { genres_like: genre },
+    options
+  );
+  if (remote && remote.length > 0) {
+    return remote.slice(0, limit);
+  }
+
+  return filterMoviesByGenreLocally(genre, limit);
+}
+
+export async function searchMovies(
+  title = "",
+  genre = "",
+  options: RequestOptions = { _limit: 100 }
+): Promise<Movies> {
+  "use cache";
+  cacheLife("hours");
+
+  const limit = options._limit ?? 100;
+  const remote = await apiRequest<Movies>(
+    "movies",
+    {
+      title_like: title,
+      genres_like: genre,
+    },
+    options
+  );
+  if (remote && remote.length > 0) {
+    return remote.slice(0, limit);
+  }
+
+  return searchMoviesLocally(title, genre, limit);
+}
+
+export async function getStaticMovieIds(): Promise<string[]> {
+  "use cache";
+  cacheLife("hours");
+
+  const ids = new Set<string>();
+  for (const movie of FEATURED_MOVIES) {
+    ids.add(String(movie.id));
+  }
+  for (const movie of CATALOG_MOVIES.slice(0, 24)) {
+    ids.add(String(movie.id));
+  }
+  return [...ids];
+}
