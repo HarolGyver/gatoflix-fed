@@ -1,5 +1,10 @@
 import Image from "next/image";
 
+/**
+ * Logo animada da GatoFlix TV (`/logogatoflixtvGIf.gif`).
+ * Usa `unoptimized` para preservar os frames da animação GIF e `mix-blend-screen`
+ * para integrar o fundo escuro do arquivo sobre o header translúcido.
+ */
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <div

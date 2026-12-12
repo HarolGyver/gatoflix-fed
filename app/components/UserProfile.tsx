@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+/** Atalhos de perfil no canto direito do `Header` (modo Infantil e acesso ao login). */
 export function UserProfile() {
   return (
     <div className="flex items-center gap-3 sm:gap-4">

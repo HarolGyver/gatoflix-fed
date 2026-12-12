@@ -2,6 +2,11 @@
 
 import { useEffect, useState } from "react";
 
+/**
+ * Hook que detecta quando a página foi rolada verticalmente (> 12px).
+ * Usado pelo `Header` para alternar entre o degradê transparente inicial
+ * e a barra fixa com fundo escuro translúcido (`backdrop-blur`).
+ */
 export function useScroll(): boolean {
   const [isScrolled, setIsScrolled] = useState(false);
 

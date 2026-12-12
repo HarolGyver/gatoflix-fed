@@ -17,6 +17,7 @@ import { getSafeTrailerUrl } from "@/app/utils/externalUrl";
 import { MovieDetailsModal } from "./MovieDetailsModal";
 import { MovieRating } from "./MovieRating";
 
+/** Intervalo padrão de rotação automática entre os banners do Hero (30s). */
 const ROTATION_INTERVAL_MS = 30_000;
 
 interface BannerProps {
@@ -24,6 +25,11 @@ interface BannerProps {
   movie?: Movie;
 }
 
+/**
+ * Define enquadramento da imagem, paleta do título e brilho ambiente por ID de destaque.
+ * Ao adicionar um novo banner principal em `db.json` e `getHeroBanners()`, inclua um case aqui
+ * caso deseje customizar o foco (`object-position`) ou o degradê do título.
+ */
 function getBannerVisualConfig(movie: Movie) {
   switch (movie.id) {
     case 108: // Dexter
@@ -50,6 +56,16 @@ function getBannerVisualConfig(movie: Movie) {
   }
 }
 
+/**
+ * Hero Banner flutuante com rotação automática (estilo Netflix 2026).
+ *
+ * Comportamento:
+ * - Alterna um banner por vez a cada 30s (`ROTATION_INTERVAL_MS`), pausando enquanto
+ *   o modal `MovieDetailsModal` estiver aberto.
+ * - Mantém estados independentes de Minha Lista e Curtir por `movie.id`.
+ * - Quando o título possui `trailerUrl` válido (YouTube), o botão principal abre o trailer
+ *   em nova aba; caso contrário, navega para o player interno `/watch/[id]`.
+ */
 export function Banner({ movies, movie }: BannerProps) {
   const slides = useMemo(() => {
     if (movies && movies.length > 0) return movies;

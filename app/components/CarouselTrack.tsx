@@ -7,6 +7,15 @@ interface CarouselTrackProps {
   children: React.ReactNode;
 }
 
+/**
+ * Container reutilizável de carrossel horizontal estilo Netflix Hawkins.
+ *
+ * Detalhes importantes de layout:
+ * - `scroll-px-6 sm:scroll-px-10 lg:scroll-px-[72px]` deve permanecer idêntico ao `px-*`
+ *   para que o `snap-start` não encoste o primeiro card na borda esquerda da viewport.
+ * - Os degradês laterais (`peek-scrim`) e botões Hawkins só aparecem quando há conteúdo
+ *   disponível na respectiva direção (`canScrollLeft` / `canScrollRight`).
+ */
 export function CarouselTrack({ label, children }: CarouselTrackProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);

@@ -14,6 +14,11 @@ type MovieRowProps = {
   showRanks?: boolean;
 };
 
+/**
+ * Fileira de catálogo por categoria/gênero.
+ * Utiliza `CarouselTrack` para manter alinhamento lateral (`72px`), scroll-snap
+ * e botões de navegação Hawkins padronizados em todas as seções.
+ */
 export function MovieRow({
   sectionTitle,
   genreSlug,

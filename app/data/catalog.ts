@@ -1,9 +1,15 @@
 import db from "@/db.json";
 import type { Movie, Movies } from "@/app/types/movie";
 
+/**
+ * Fonte de dados local baseada em `db.json`.
+ * Usada como fallback resiliente quando `process.env.API_URL` não está configurada
+ * ou indisponível (garantindo build estático na Vercel e execução local sem json-server).
+ */
 export const FEATURED_MOVIES: Movies = db.featured as Movies;
 export const CATALOG_MOVIES: Movies = db.movies as Movies;
 
+/** Busca um título por ID numérico, priorizando a lista `featured` antes de `movies`. */
 export function findMovieLocally(id: string): Movie | null {
   const numericId = Number(id);
   if (!Number.isFinite(numericId)) {

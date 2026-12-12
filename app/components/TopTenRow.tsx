@@ -17,6 +17,11 @@ type RankSvgConfig = {
   fillRule?: "evenodd" | "nonzero";
 };
 
+/**
+ * Vetores SVG vazados em degradê branco → transparente para as posições 1 a 10
+ * da fileira "Brasil: top 10 em séries hoje". Cada card recebe `gradientId` único
+ * para evitar colisões de IDs SVG na mesma página.
+ */
 const RANK_SVGS: Record<number, RankSvgConfig> = {
   1: {
     viewBox: "0 0 85 148",

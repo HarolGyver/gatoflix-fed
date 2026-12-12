@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
+/**
+ * Layout compartilhado pelas rotas `/auth/login`, `/auth/register` e `/auth/forgot-password`.
+ * Aplica o fundo animado `/backgroundgif.gif` com vinheta escura e a logo animada no topo.
+ */
 export default function AuthLayout({
   children,
 }: {

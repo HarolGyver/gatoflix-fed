@@ -9,6 +9,11 @@ import { NavLinks } from "./NavLinks";
 import { SearchForm } from "./SearchForm";
 import { UserProfile } from "./UserProfile";
 
+/**
+ * Subcomponente isolado para leitura de `useSearchParams()`.
+ * O isolamento dentro de `<Suspense>` no `Header` é obrigatório sob `cacheComponents: true`
+ * no Next.js 16 para evitar bloqueio da pré-renderização estática das rotas.
+ */
 function HeaderSearch() {
   const router = useRouter();
   const params = useSearchParams();
@@ -49,6 +54,10 @@ function HeaderSearch() {
   );
 }
 
+/**
+ * Barra superior fixa estilo Netflix (`h-20`, alinhamento lateral `lg:px-[72px]`).
+ * Alterna automaticamente para fundo escuro com blur quando `useScroll()` detecta rolagem.
+ */
 export default function Header() {
   const isScrolled = useScroll();
 
