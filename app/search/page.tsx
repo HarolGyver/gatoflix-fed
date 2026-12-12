@@ -29,6 +29,11 @@ function SearchGridSkeleton() {
   );
 }
 
+/**
+ * Conteúdo assíncrono da página de busca (`/search?title=...&genre=...`).
+ * No Next.js 16, `searchParams` é uma `Promise` e precisa ser aguardada dentro de
+ * `<Suspense>` (em `SearchPage`) para manter a compatibilidade com `cacheComponents: true`.
+ */
 async function SearchResultsContent({
   searchParams,
 }: {

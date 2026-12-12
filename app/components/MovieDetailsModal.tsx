@@ -18,6 +18,11 @@ interface MovieDetailsModalProps {
   onToggleLike?: () => void;
 }
 
+/**
+ * Modal acessível (`role="dialog"`, fechamento por `Escape` ou clique no backdrop)
+ * com sinopse completa, elenco, metadados e lista interativa de episódios.
+ * Trava o scroll do `body` enquanto aberto e respeita `trailerUrl` seguro no botão principal.
+ */
 export function MovieDetailsModal({
   movie,
   isOpen,

@@ -11,6 +11,10 @@ import {
   getTopTenSeries,
 } from "./service/MovieService";
 
+/**
+ * Seções de gênero exibidas abaixo dos destaques na Home.
+ * `genre` deve corresponder ao valor em inglês presente em `db.json`.
+ */
 const GENRE_ROWS = [
   { title: "Drama", genre: "Drama" },
   { title: "Ação", genre: "Action" },
@@ -19,6 +23,12 @@ const GENRE_ROWS = [
   { title: "Ficção Científica", genre: "Sci-Fi" },
 ];
 
+/**
+ * Página inicial (Server Component).
+ * Busca em paralelo os 3 banners rotativos (`The Chosen`, `Dexter`, `Breaking Bad`),
+ * a fileira "Em Alta", o "Brasil: top 10 em séries hoje" e as fileiras por gênero,
+ * todos cacheados via `'use cache'` em `MovieService.ts`.
+ */
 export default async function Home() {
   const [heroBanners, trendingMovies, topTenSeries, ...genreRows] =
     await Promise.all([

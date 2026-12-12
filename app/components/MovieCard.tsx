@@ -12,6 +12,11 @@ interface MovieCardProps {
   rank?: number;
 }
 
+/**
+ * Card horizontal padrão do catálogo (spec Netflix `1.74033:1`, `315×177px` no desktop, `rounded-[12px]`).
+ * Inclui fallback visual automático caso uma imagem externa falhe (`onError`),
+ * overlay de ações rápidas no hover (`MovieInfo`) e abertura do modal de detalhes.
+ */
 export function MovieCard({ movie, rank }: MovieCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);

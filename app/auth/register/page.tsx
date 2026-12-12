@@ -6,6 +6,7 @@ import { InputField } from "../InputField";
 
 // TODO(security): Frontend-only registration preview. Connect to backend signup
 // endpoint with Argon2/scrypt password hashing, CSRF token, and strong password checks.
+/** Tela de cadastro (`/auth/register`) com validação mínima de 12 caracteres para senha. */
 export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

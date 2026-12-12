@@ -10,6 +10,10 @@ interface SearchFormProps {
   onClear?: () => void;
 }
 
+/**
+ * Campo de busca expansível do `Header`.
+ * Inicia compacto como ícone de lupa e expande suavemente ao clicar ou quando há `searchTerm`.
+ */
 export function SearchForm({
   searchTerm,
   onSearch,

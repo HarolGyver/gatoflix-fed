@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { label: "Entrar", href: "/auth/login" },
 ];
 
+/** Rodapé institucional da GatoFlix TV com atalhos de navegação por gênero e login. */
 export function Footer() {
   return (
     <footer className="relative z-10 mt-12 border-t border-white/10 bg-[#070709]/90 px-4 py-10 backdrop-blur-md sm:px-8 lg:px-14">

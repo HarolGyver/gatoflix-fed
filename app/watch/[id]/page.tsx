@@ -4,11 +4,20 @@ import Header from "@/app/components/Header";
 import Player from "@/app/components/Player";
 import { getMovieById, getStaticMovieIds } from "@/app/service/MovieService";
 
+/**
+ * Pré-gera os IDs principais em build (`cacheComponents: true` exige ao menos 1 param).
+ * IDs adicionais não listados continuam sendo renderizados sob demanda via PPR.
+ */
 export async function generateStaticParams() {
   const ids = await getStaticMovieIds();
   return ids.map((id) => ({ id }));
 }
 
+/**
+ * Página do player (`/watch/[id]?ep=N`).
+ * Aguarda `params` e `searchParams` (Promises no Next.js 16) dentro de `<Suspense>`
+ * e exibe um estado amigável caso o título não exista no catálogo.
+ */
 async function WatchContent({
   params,
   searchParams,

@@ -8,6 +8,15 @@ import {
 } from "next/font/google";
 import "./globals.css";
 
+/**
+ * Layout raiz da aplicação GatoFlix TV.
+ * Carrega as fontes do Google Fonts via `next/font/google` e expõe suas CSS variables
+ * no elemento `<html>` para uso pelos tokens de `app/globals.css`:
+ * - `Geist` / `Geist_Mono`: tipografia base da interface e códigos/tempos do player.
+ * - `Barlow_Condensed`: títulos de impacto no Hero Banner principal.
+ * - `Inter`: metadados, sinopse e botões do Hero Banner.
+ * - `Cinzel`: títulos secundários/modais com estilo cinematográfico.
+ */
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

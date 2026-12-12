@@ -10,6 +10,13 @@ import {
 import type { Movie, Movies } from "@/app/types/movie";
 import { type RequestOptions, apiRequest } from "./ApiRequest";
 
+/**
+ * Camada de serviço de catálogo compatível com Next.js 16 Cache Components (`'use cache'`).
+ * Todas as consultas definem `cacheLife("hours")` para permitir pré-renderização rápida
+ * e fallback automático para `app/data/catalog.ts` caso não haja API externa ativa.
+ */
+
+/** Retorna um filme/série pelo ID (procura em `featured` e `movies`) ou `null`. */
 export async function getMovieById(id: string): Promise<Movie | null> {
   "use cache";
   cacheLife("hours");
@@ -40,6 +47,10 @@ export async function getFeaturedMovie(id = "107"): Promise<Movie> {
   return local;
 }
 
+/**
+ * Retorna os banners rotativos do Hero principal na ordem exibida na Home.
+ * Para incluir/trocar banners, adicione o título em `db.json` e ajuste `heroIds`.
+ */
 export async function getHeroBanners(): Promise<Movies> {
   "use cache";
   cacheLife("hours");
@@ -61,6 +72,7 @@ export async function getFeaturedMovies(limit = 10): Promise<Movies> {
   return FEATURED_MOVIES.slice(0, limit);
 }
 
+/** Monta uma lista deduplicada de até 10 títulos para a fileira "Brasil: top 10". */
 export async function getTopTenSeries(): Promise<Movies> {
   "use cache";
   cacheLife("hours");
@@ -125,6 +137,7 @@ export async function searchMovies(
   return searchMoviesLocally(title, genre, limit);
 }
 
+/** Lista de IDs pré-gerados em build via `generateStaticParams` em `/watch/[id]`. */
 export async function getStaticMovieIds(): Promise<string[]> {
   "use cache";
   cacheLife("hours");

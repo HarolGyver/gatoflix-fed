@@ -11,6 +11,7 @@ export type InputFieldProps = {
   autoComplete?: string;
 };
 
+/** Campo de formulário reutilizável das telas de autenticação com foco acessível (`htmlFor={id}`). */
 export function InputField({
   id,
   type,

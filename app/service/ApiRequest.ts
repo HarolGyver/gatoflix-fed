@@ -1,3 +1,8 @@
+/**
+ * Cliente HTTP leve para consumo opcional de uma API REST externa (`process.env.API_URL`).
+ * Quando `API_URL` não estiver definida ou falhar dentro do timeout (3s), retorna `null`
+ * para que `MovieService.ts` faça fallback transparente ao catálogo local (`app/data/catalog.ts`).
+ */
 export interface ApiQueryParams {
   [key: string]: string | number | boolean | undefined;
 }

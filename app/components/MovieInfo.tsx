@@ -11,6 +11,10 @@ interface MovieInfoProps {
   onOpenDetails?: () => void;
 }
 
+/**
+ * Painel compacto de ações rápidas exibido no hover do `MovieCard`
+ * (Assistir, alternar Minha Lista local e abrir o modal de detalhes).
+ */
 export function MovieInfo({ movie, onOpenDetails }: MovieInfoProps) {
   const [inList, setInList] = useState(false);
 

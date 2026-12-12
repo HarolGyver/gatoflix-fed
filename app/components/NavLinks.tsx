@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+/**
+ * Itens principais da barra superior seguindo o formato de pills (`rounded-[24px]`)
+ * coletado da Netflix desktop. Para adicionar novas rotas, inclua em `NAV_ITEMS`.
+ */
 const NAV_ITEMS = [
   { label: "Início", href: "/" },
   { label: "Séries", href: "/search?genre=Drama" },

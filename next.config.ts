@@ -1,5 +1,15 @@
 import type { NextConfig } from "next";
 
+/**
+ * Configuração principal do Next.js 16 (App Router + Turbopack).
+ *
+ * Pontos de manutenção:
+ * - Ao adicionar novos domínios externos de pôsteres/vídeos, libere-os tanto em
+ *   `images.remotePatterns` quanto nas diretivas `img-src` / `media-src` da CSP.
+ * - `cacheComponents: true` exige que componentes que leem dados dinâmicos
+ *   (`useSearchParams`, `params`, `searchParams`) estejam dentro de `<Suspense>`.
+ */
+
 // TODO(security): 'unsafe-inline' is temporarily kept in script-src and style-src
 // to support Next.js 16 static shell prerendering under cacheComponents: true.
 // Replace with per-request cryptographic nonces via Next.js proxy.ts when dynamic

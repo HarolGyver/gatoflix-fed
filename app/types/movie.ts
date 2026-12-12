@@ -1,3 +1,7 @@
+/**
+ * Representa um episódio individual exibido no guia de episódios do modal de detalhes
+ * e utilizado pelo player (`/watch/[id]?ep=N`).
+ */
 export type Episode = {
   number: number;
   title: string;
@@ -6,6 +10,11 @@ export type Episode = {
   thumbnail?: string;
 };
 
+/**
+ * Modelo principal de filme ou série do catálogo GatoFlix (`db.json` ou API externa).
+ * Campos opcionais (`seasons`, `topRank`, `trailerUrl`, `episodes`, etc.) enriquecem
+ * o Hero Banner, o modal de detalhes e os selos de qualidade/áudio/classificação.
+ */
 export type Movie = {
   id: number;
   title: string;

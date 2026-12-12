@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/**
+ * Tokens globais e animações do GatoFlix TV (Tailwind CSS v4 — configuração CSS-first).
+ *
+ * Manutenção:
+ * - Novas fontes carregadas em `app/layout.tsx` devem ser mapeadas aqui em `@theme inline`.
+ * - A utilidade `@utility scrollbar-hide` substitui o antigo plugin `tailwind-scrollbar-hide`.
+ * - Mantenha a regra `prefers-reduced-motion` atualizada ao adicionar novas animações.
+ */
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;

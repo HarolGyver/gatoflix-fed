@@ -6,6 +6,7 @@ import { InputField } from "../InputField";
 
 // TODO(security): Frontend-only password reset preview. Connect to backend
 // reset endpoint with rate limiting, CSRF protection, and generic non-enumerating responses.
+/** Tela de recuperação de senha (`/auth/forgot-password`) com resposta genérica anti-enumeração. */
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);

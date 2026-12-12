@@ -1,3 +1,7 @@
+/**
+ * Mapeia classificações indicativas (padrão americano e brasileiro) para cores Tailwind.
+ * Mantém compatibilidade com os testes unitários em `__tests__/components/MovieRating.test.tsx`.
+ */
 export const textColor = (rating: string) => {
   switch (rating.toLowerCase()) {
     case "pg":

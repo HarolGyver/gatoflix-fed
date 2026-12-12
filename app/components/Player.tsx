@@ -27,6 +27,11 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs.toString().padStart(2, "0")}`;
 }
 
+/**
+ * Player de vídeo HTML5 customizado em React 19 (substitui o antigo `@vidstack/react`).
+ * Suporta atalhos de teclado (`Space`/`K` play-pause, `M` mudo, `F` tela cheia,
+ * `←`/`→` avançar/voltar 10s) e ocultamento automático dos controles durante a reprodução.
+ */
 export default function Player({ movie, episodeNumber }: PlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);

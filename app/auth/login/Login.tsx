@@ -7,6 +7,7 @@ import { InputField } from "../InputField";
 // TODO(security): Frontend-only demo authentication form. Replace with a BFF
 // Server Action / Route Handler issuing HttpOnly, Secure, SameSite=Lax session
 // cookies, CSRF protection, and server-side rate limiting before production auth.
+/** Formulário de login com validação client-side e feedback inline (sem `alert()`). */
 export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
