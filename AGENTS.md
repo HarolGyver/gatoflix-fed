@@ -1,4 +1,5 @@
 <!-- BEGIN:nextjs-agent-rules -->
+# Rules
 
 ## This is NOT the Next.js you know
 
